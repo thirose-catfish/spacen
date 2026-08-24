@@ -57,6 +57,14 @@ header {
     margin-top: 1.25rem;
 }
 
+.ks-staff-photo {
+    width: 300px;
+    max-width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
 .ks-photo-placeholder {
     width: 300px;
     max-width: 100%;
