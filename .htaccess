@@ -1,0 +1,27 @@
+# ============================================
+# 北大阪こころのスペース
+# 旧サイトURL → 新サイトURL への転送設定
+# 2026年8月 サイトリニューアルに伴い設置
+# ============================================
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 旧ページを新ページへ恒久転送（301）
+RewriteRule ^annai\.html$            /guide.html          [R=301,L]
+RewriteRule ^room\.html$             /about.html          [R=301,L]
+RewriteRule ^address\.html$          /access.html         [R=301,L]
+RewriteRule ^qa\.html$               /faq.html            [R=301,L]
+RewriteRule ^rinsho\.html$           /psychologist.html   [R=301,L]
+RewriteRule ^spec_dousahou\.html$    /index.html          [R=301,L]
+
+# スタッフ紹介
+RewriteRule ^staff_thirose\.html$    /staff_01.html       [R=301,L]
+RewriteRule ^staff_soohara\.html$    /staff_03.html       [R=301,L]
+RewriteRule ^soohara\.html$          /staff_03.html       [R=301,L]
+RewriteRule ^staff_kodera\.html$     /staff_04.html       [R=301,L]
+
+# 旧サイトで削除したページ（該当ページなし）はトップへ
+RewriteRule ^staff_yhirose\.html$    /index.html          [R=301,L]
+RewriteRule ^sample\ -\ Copy\.html$  /index.html          [R=301,L]
+</IfModule>
