@@ -58,7 +58,7 @@
         <ol>
           <li class="ks-guide">
             <div>まずはメールでお問い合わせください。</div>
-            <div class="my-2"><img src="img/mail_address.png" width="225" height="19" alt="メールアドレス"></div>
+            <div class="my-2"><a id="ks-mail" href="#" title="メールソフトが開きます"><img src="img/mail_address.png" width="225" height="19" alt="メールアドレス"></a></div>
             <div>お名前・年齢・お電話できる時間帯・ご相談内容を、簡潔にお書きください。</div>
           </li>
           <li class="ks-guide">
@@ -100,5 +100,13 @@
     <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+    <!-- メールアドレスをHTMLに直書きせず、表示時に組み立てる（迷惑メール対策） -->
+    <script>
+      (function () {
+        var a = document.getElementById('ks-mail');
+        if (a) { a.href = 'mailto:' + ['space-info', 'kokoro-space.com'].join('@'); }
+      })();
+    </script>
   </body>
 </html>
