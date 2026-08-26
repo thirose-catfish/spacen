@@ -58,7 +58,18 @@
         <ol>
           <li class="ks-guide">
             <div>まずはメールでお問い合わせください。</div>
-            <div class="my-2"><a id="ks-mail" href="#" title="メールソフトが開きます"><img src="img/mail_address.png" width="225" height="19" alt="メールアドレス"></a></div>
+            <div class="my-2" id="ks-mail-box">
+              <div id="ks-mail-check">
+                <div class="small mb-1">迷惑メール防止のため、確認をお願いしています。</div>
+                <label class="mr-2 mb-0" for="ks-mail-answer">3 ＋ 4 ＝</label>
+                <input type="text" id="ks-mail-answer" inputmode="numeric" autocomplete="off" style="width:4rem" class="mr-2">
+                <button type="button" id="ks-mail-btn">メールアドレスを表示</button>
+                <div id="ks-mail-error" class="text-danger small mt-1" style="display:none">数字が違うようです。もう一度お試しください。</div>
+              </div>
+              <div id="ks-mail-reveal" style="display:none">
+                <a id="ks-mail" href="#" title="メールソフトが開きます"><img src="img/mail_address.png" width="225" height="19" alt="メールアドレス"></a>
+              </div>
+            </div>
             <div>お名前・年齢・お電話できる時間帯・ご相談内容を、簡潔にお書きください。</div>
           </li>
           <li class="ks-guide">
@@ -101,11 +112,40 @@
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 
-    <!-- メールアドレスをHTMLに直書きせず、表示時に組み立てる（迷惑メール対策） -->
+    <!-- 迷惑メール対策：簡単な確認に答えたときだけメールアドレスを表示する -->
     <script>
       (function () {
-        var a = document.getElementById('ks-mail');
-        if (a) { a.href = 'mailto:' + ['space-info', 'kokoro-space.com'].join('@'); }
+        var btn = document.getElementById('ks-mail-btn');
+        if (!btn) { return; }
+        var input  = document.getElementById('ks-mail-answer');
+        var check  = document.getElementById('ks-mail-check');
+        var reveal = document.getElementById('ks-mail-reveal');
+        var error  = document.getElementById('ks-mail-error');
+        var link   = document.getElementById('ks-mail');
+
+        function normalize(v) {
+          // 全角数字・空白にも対応する
+          return v.replace(/[０-９]/g, function (c) {
+            return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+          }).replace(/\s/g, '');
+        }
+
+        function submit() {
+          if (normalize(input.value) === '7') {
+            link.href = 'mailto:' + ['space-info', 'kokoro-space.com'].join('@');
+            check.style.display = 'none';
+            reveal.style.display = '';
+          } else {
+            error.style.display = '';
+            input.value = '';
+            input.focus();
+          }
+        }
+
+        btn.addEventListener('click', submit);
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); submit(); }
+        });
       })();
     </script>
   </body>
