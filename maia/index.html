@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIA 内受容感覚への気づき</title>
+<meta name="claude:search" content="内受容感覚への気づきの多次元的評価（MAIA）日本語版32項目にウェブ上で回答し、8つの下位尺度の平均得点をその場で算出して棒グラフとレーダーチャートで表示する自己記入式質問票です。逆転項目は自動で処理され、結果はテキストでコピーできます。回答はこの端末のブラウザ内だけで計算されます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1320);
+--ink:light-dark(#24172b,#f4ecf6);
+--sub:light-dark(#6b5a72,#bba9c2);
+--field:light-dark(#ffc2a8,#5a2c3a);
+--soft:light-dark(#fff1ea,#26192c);
+--line:light-dark(#ecdfe6,#3a2a40);
+--acc:light-dark(#2340d8,#8fa2ff);
+--on:light-dark(#ffffff,#10122a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--field)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px;font-weight:900}
+h1 small{display:block;font-size:.42em;font-weight:700;margin-top:8px;color:var(--ink);opacity:.8}
+header p{margin:0 0 8px;max-width:62ch}
+.scale{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap;align-items:center;font-size:14px}
+.scale span{background:var(--bg);border-radius:6px;padding:4px 10px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;gap:14px;align-items:center}
+.track{flex:1;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--acc);width:0;transition:width .2s}
+#cnt{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0}
+li.q{padding:18px 0;border-bottom:1px solid var(--line)}
+li.q.miss{background:light-dark(#fff4c2,#3d3410);border-radius:8px;padding-inline:10px}
+.qt{display:flex;gap:10px;margin-bottom:10px}
+.qn{font-weight:900;color:var(--acc);min-width:2em;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-left:calc(2em + 10px)}
+.opts label{display:block}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:flex;align-items:center;justify-content:center;height:46px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:18px;cursor:pointer;background:var(--bg)}
+.opts input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.opts input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);padding-left:calc(2em + 10px);margin-top:4px}
+.sec{font-size:13px;color:var(--sub);margin:28px 0 0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer}
+button.g{background:transparent;color:var(--acc)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#msg{margin-top:12px;font-weight:700;min-height:1.6em}
+#res{background:var(--soft);display:none}
+#res.on{display:block}
+#res h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.opts span{height:44px;font-size:17px}.opts{padding-left:0}.ends{padding-left:0}}
+.row{padding:10px 0;border-bottom:1px solid var(--line)}
+.rh{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.rh b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--acc)}
+.rb{height:12px;background:var(--bg);border-radius:6px;margin:6px 0;overflow:hidden}
+.rb i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.rd{font-size:14px;color:var(--sub)}
+svg{width:100%;height:auto;display:block}
+.note{font-size:14px;color:var(--sub)}
+.note p{margin:0 0 8px}
+footer{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>内受容感覚への気づきの多次元的評価<small>Multidimensional Assessment of Interoceptive Awareness（MAIA）日本語版</small></h1>
+<p>下記の文章が、日常生活においてどのくらいあなたに当てはまるかを示してください。それぞれ当てはまる数字を一つ選んでください。</p>
+<p>32項目、所要5〜10分ほどです。回答はこの端末のブラウザ内だけで計算され、どこにも送信されません。</p>
+<div class="scale"><span>0 全くない</span>→<span>5 いつもある</span></div>
+</div></header>
+
+<div class="bar"><div class="wrap"><div class="track"><div class="fill" id="fill"></div></div><div id="cnt">0 / 32</div></div></div>
+
+<main class="band"><div class="wrap">
+<ol id="list"></ol>
+<div class="act">
+<button id="go" type="button">結果を見る</button>
+<button id="clr" type="button" class="g">回答を消す</button>
+</div>
+<div id="msg" role="status"></div>
+</div></main>
+
+<section id="res" class="band" aria-live="polite"><div class="wrap">
+<h2>あなたの結果</h2>
+<p class="note">各下位尺度の平均得点（0〜5）。数値が高いほど、その側面の内受容感覚への気づきが高いことを示します。</p>
+<div class="grid">
+<div id="rows"></div>
+<div><svg id="radar" viewBox="0 0 440 380" role="img" aria-label="下位尺度のレーダーチャート"></svg></div>
+</div>
+<div class="act">
+<button id="cp" type="button">結果をコピー</button>
+<button id="top" type="button" class="g">回答に戻る</button>
+</div>
+<div id="cmsg" role="status" class="note" style="margin-top:10px"></div>
+<div class="note" style="margin-top:20px">
+<p>採点：各下位尺度の項目得点の合計を項目数で割った平均値。項目5・6・7（気が散らない）と8・9（心配しない）は逆転項目（5−得点）として計算しています。</p>
+<p>MAIAは全尺度を合計した総得点ではなく、下位尺度ごとに得点を算出して解釈します。この結果は自己理解のための目安であり、診断を目的とするものではありません。</p>
+</div>
+</div></section>
+
+<footer class="band note"><div class="wrap">
+<p>MAIA ©2012, University of California San Francisco（<a href="http://www.osher.ucsf.edu/maia/">www.osher.ucsf.edu/maia/</a>）。Mehling, W. E., et al. (2012). The Multidimensional Assessment of Interoceptive Awareness (MAIA). <i>PLoS ONE, 7</i>(11), e48230.</p>
+<p>日本語版作成（2014年4月）：庄子雅保・大野誠士・Beate M. Herbert・Wolf E. Mehling。日本語訳：大野誠士・今泉悠子・庄子雅保。項目文・採点法は日本語版原本のとおりで、ウェブ回答形式にしたほかは変更していません。</p>
+</div></footer>
+
+<script>
+{
+const Q=["緊張しているとき、身体のどの部分が緊張しているか気づいている","身体内に不快感があることに気づいている","身体のどの部分が心地よいか気づいている","呼吸が遅くなったり早くなったりするなどの変化に気づいている","深刻な状態になるまで、身体の緊張や不快感を無視している","不快な感覚から注意をそらしている","痛みや不快さを感じても、何とか乗り切ろうとする","身体の痛みを感じるとき、イライラする","不快さを感じると身体に何か異常があるのではないかと心配になる","不安におちいることなく、不快な身体感覚に気づくことができる","周りで起こっていることに気を散らされることなく、呼吸に注意を向けることができる","周囲でいろいろなことが起きていても、身体感覚に気づくことができる","誰かと会話しているときに、自分の姿勢に注意を向けることができる","注意がそれても、自分の身体に注意を戻すことができる","考えている状態から再び身体の感覚に注意を集中させることができる","身体の一部に痛みや不快感があっても、身体全体への気づきを保つことができる","全身にしっかり意識を向けることができる","怒っているときに、身体がどのように変化するかに気づいている","生活の中で何か異変があったときに、それを身体で感じることができる","穏やかな体験の後、身体が違うように感じることに気づいている","心地よさを感じているときに、呼吸が自由で楽になっていることに気づいている","幸せ・喜びを感じているとき、身体がどのように変化しているかに気づいている","（精神的に）圧倒されているときに内面に落ち着きをみつけることができる","自分の身体に意識を向けたとき、落ち着いた感覚を感じる","緊張を和らげるために深呼吸を使うことができる","考えることにとらわれたとき、身体・呼吸に注意を集中させることによって心を落ち着かせることができる","自分の感情の状態を知るために自分の身体に耳を傾ける","気が動転したときに、時間をかけて身体がどのように感じているかを探る","自分が何をすべきかを知るために自分の身体に耳を傾ける","自分の身体の中に居心地の良さを感じられる","安心感を自分の身体で感じられる","自分の身体感覚を信じている"];
+const S=[
+{n:"気づき",d:"不快さ、快適さ及びニュートラルな身体感覚に関する気づき",i:[1,2,3,4]},
+{n:"気が散らない",d:"痛みや不快な身体感覚を無視しない、または、それらから注意を逸らさない傾向",i:[5,6,7]},
+{n:"心配しない",d:"痛みや不快な感覚を伴う精神的苦痛を心配、または経験しない傾向",i:[8,9,10]},
+{n:"注意制御",d:"身体感覚への注意を保ち、コントロールする能力",i:[11,12,13,14,15,16,17]},
+{n:"感情への気づき",d:"身体感覚と感情状態との関連性への気づき",i:[18,19,20,21,22]},
+{n:"自己制御",d:"身体感覚に注意を向けることで、苦痛を調整する能力",i:[23,24,25,26]},
+{n:"身体を聴く",d:"自己洞察に関する、身体への積極的傾聴",i:[27,28,29]},
+{n:"信頼する",d:"自分の身体が安全で信頼に値するという体験",i:[30,31,32]}];
+const REV=[5,6,7,8,9];
+const KEY="maia-ja-answers";
+const $=id=>document.getElementById(id);
+const list=$("list");
+let A={};
+try{A=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){A={}}
+
+list.innerHTML=Q.map((t,k)=>{const n=k+1;
+return `${n===17?'<li class="sec" aria-hidden="true">— 後半 —</li>':''}<li class="q" id="q${n}"><div class="qt"><span class="qn">${n}.</span><span id="t${n}">${t}</span></div><div class="opts" role="radiogroup" aria-labelledby="t${n}">${[0,1,2,3,4,5].map(v=>`<label><input type="radio" name="q${n}" id="q${n}v${v}" value="${v}"${A[n]===v?' checked':''}><span>${v}</span></label>`).join('')}</div><div class="ends"><span>全くない</span><span>いつもある</span></div></li>`}).join('');
+
+const count=()=>{const c=Object.keys(A).length;$("cnt").textContent=`${c} / 32`;$("fill").style.width=(c/32*100)+"%"};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+count();
+
+list.addEventListener("change",e=>{const n=+e.target.name.slice(1);A[n]=+e.target.value;save();count();
+const li=$("q"+n);li.classList.remove("miss");$("msg").textContent="";
+const nx=$("q"+(n+1));if(nx&&A[n+1]===undefined&&!matchMedia("(prefers-reduced-motion: reduce)").matches)nx.scrollIntoView({behavior:"smooth",block:"center"});});
+
+const score=()=>S.map(s=>{const v=s.i.map(n=>REV.includes(n)?5-A[n]:A[n]);return {...s,m:v.reduce((a,b)=>a+b,0)/v.length}});
+const f2=x=>x.toFixed(2);
+
+const radar=R=>{const cx=220,c=190,r=110,N=R.length;
+const pt=(k,v)=>{const a=-Math.PI/2+k*2*Math.PI/N;return [cx+Math.cos(a)*r*v/5,c+Math.sin(a)*r*v/5]};
+let g="";
+for(let l=1;l<=5;l++)g+=`<polygon points="${R.map((_,k)=>pt(k,l).join(",")).join(" ")}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+R.forEach((_,k)=>{const[x,y]=pt(k,5);g+=`<line x1="${cx}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+g+=`<polygon points="${R.map((s,k)=>pt(k,s.m).join(",")).join(" ")}" fill="var(--acc)" fill-opacity=".25" stroke="var(--acc)" stroke-width="2.5"/>`;
+R.forEach((s,k)=>{const[x,y]=pt(k,s.m);g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--acc)"/>`;
+const[lx,ly]=pt(k,6);const anc=Math.abs(lx-cx)<8?"middle":(lx>cx?"start":"end");
+const lx2=anc==="start"?lx-14:anc==="end"?lx+14:lx;
+g+=`<text x="${lx2}" y="${ly}" text-anchor="${anc}" font-size="13" fill="var(--ink)" font-weight="700">${s.n}</text><text x="${lx2}" y="${ly+16}" text-anchor="${anc}" font-size="13" fill="var(--sub)">${f2(s.m)}</text>`});
+$("radar").innerHTML=g};
+
+let last=null;
+$("go").addEventListener("click",()=>{
+const miss=[];for(let n=1;n<=32;n++){const li=$("q"+n);if(A[n]===undefined){miss.push(n);li.classList.add("miss")}else li.classList.remove("miss")}
+if(miss.length){$("msg").textContent=`未回答の項目があります：${miss.join("、")}`;$("q"+miss[0]).scrollIntoView({block:"center"});return}
+const R=score();last=R;
+$("rows").innerHTML=R.map((s,k)=>`<div class="row"><div class="rh"><span>${k+1}. ${s.n}</span><b>${f2(s.m)}</b></div><div class="rb"><i style="width:${s.m/5*100}%"></i></div><div class="rd">${s.d}（項目 ${s.i.map(n=>REV.includes(n)?n+"R":n).join("・")}）</div></div>`).join("");
+radar(R);$("res").classList.add("on");$("res").scrollIntoView({block:"start"});$("cmsg").textContent="";});
+
+$("top").addEventListener("click",()=>window.scrollTo({top:0}));
+
+$("cp").addEventListener("click",async()=>{if(!last)return;
+const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const txt=`MAIA日本語版 結果（${ds}）\n`+last.map((s,k)=>`${k+1}. ${s.n}\t${f2(s.m)}`).join("\n")+`\n\n回答（項目1〜32、素点）\n`+Array.from({length:32},(_,k)=>A[k+1]).join(",");
+try{await navigator.clipboard.writeText(txt);$("cmsg").textContent="コピーしました。"}catch(e){$("cmsg").textContent="コピーできませんでした。下の結果を選択してコピーしてください。"}});
+
+let armed=false;
+$("clr").addEventListener("click",()=>{
+if(!armed){armed=true;$("clr").textContent="本当に消す（もう一度押す）";$("msg").textContent="";setTimeout(()=>{armed=false;$("clr").textContent="回答を消す"},4000);return}
+armed=false;A={};save();document.querySelectorAll("#list input").forEach(i=>i.checked=false);document.querySelectorAll(".miss").forEach(l=>l.classList.remove("miss"));
+$("clr").textContent="回答を消す";$("res").classList.remove("on");last=null;count();$("msg").textContent="回答を消しました。";window.scrollTo({top:0})});
+}
+</script>
+</body>
+</html>
